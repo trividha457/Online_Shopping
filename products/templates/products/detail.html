@@ -1,0 +1,39 @@
+{% extends 'products/base.html' %}
+{% load static %}
+{% block specific_css %}
+    <link rel="stylesheet" href="{% static 'css/detail_v9.css' %}">
+{% endblock %}
+{% block main %}
+   <div class="product-layout">
+
+    <div class="product-video">
+        <video src="{{ product.video.url }}"
+               controls
+               autoplay
+               muted>
+        </video>
+    </div>
+
+    <div class="product-image">
+        <img src="{{ product.picture.url }}" alt="Product">
+    </div><br><br>
+
+    <div class="product-description">
+        <h3>{{ product.desc }}</h3>
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+    </div>
+    <div class="button">
+    <form action="{% url 'addtocarturl' product.prdno %}" method="post">
+        {% csrf_token %}
+        <div class="quantity">
+            
+        <input type="number" value="1" min="1" max="10" name="qty">
+         </div><br><br>
+        <input type="submit" value="Add-Cart">
+    </form>
+    </div>
+
+</div>
+
+
+{% endblock %}

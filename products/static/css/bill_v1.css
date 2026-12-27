@@ -1,0 +1,19 @@
+.bill{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items:center;
+}
+.bill hr{
+    color:black;
+    width:18%;
+    border:2px solid black;
+}
+
+
+
+
+
+

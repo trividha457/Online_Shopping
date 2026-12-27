@@ -1,0 +1,61 @@
+from django.shortcuts import get_object_or_404, render, redirect
+from django.views import View
+from . models import Cart,CartItems
+from products.models import Products
+from django.contrib.auth.models import User
+
+# Create your views here.
+class CartView(View):
+    def get(self,request,pk=None):
+        userobj= User.objects.get(id=1);
+        cart_qs=Cart.objects.filter(user= userobj)
+        if len(cart_qs)==0:
+           return render(request,'cart/cart.html',{'cartitems':None,'cartno':None})
+        
+        else:
+          cartitems_qs= CartItems.objects.filter(cart=cart_qs[0])
+
+      
+          cartitems= []
+          for item in cartitems_qs:
+             item_details={}
+             item_details['cartitemno']=item.cartitemno
+             item_details['cartno']=item.cartitemno
+             item_details['cart']=item.cart
+             item_details['product']=item.products
+             item_details['quantity']=item.quantity
+             item_details['amount']=item.products.price * item.quantity
+             cartitems.append(item_details)
+
+
+              
+          return render(request,'cart/cart.html',{"cartitems":cartitems,'cartno':cart_qs[0].cartno})
+
+           
+    def post(self,request,pk):
+       qty = int(request.POST['qty'])
+       userobj=User.objects.get(id=1);
+       cart_qs= Cart.objects.filter(user = userobj)
+       productobj = Products.objects.get(prdno=pk)
+
+       if len(cart_qs)==0:
+          cartobj=Cart.objects.create(user=userobj)
+          CartItems.objects.create(cart=cartobj,products=productobj,quantity=qty)
+
+       else:
+          CartItems.objects.create(cart=cart_qs[0],products=productobj,quantity=qty)
+
+       return redirect('cartitemsurl')
+
+
+class ModifyCart(View):
+   def post(self,request,pk):
+      cartitemobj=get_object_or_404(
+         CartItems,
+         cartitemno=pk,
+         cart__user_id=1,
+      )
+      cartitemobj.delete()
+      return redirect('cartitemsurl')
+
+        

@@ -1,0 +1,36 @@
+{% extends 'products/base.html' %}
+{% load static %}
+{% block specific_css %}
+   <link rel="stylesheet" href="{% static 'css/cartitem_v1.css' %}">
+{% endblock %}
+
+{% block main %}
+    <section class="cart">
+        <h1>Your Cart</h1>
+    {% for item in cartitems %}
+        <div class="cartitems">
+            {% if item.product.picture %}
+                <img src="{{ item.product.picture.url }}" alt="{{ item.product.prdname }}">
+            {% endif %}
+            <div class="cartitem-details">
+                <h2>{{ item.product.prdname }}</h2>
+                <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+                <p><strong>Price:</strong> ₹{{ item.amount}}</p>
+                <form action="{% url 'deleteurl' item.cartitemno %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+                
+                
+            </div>
+        </div>
+    {% endfor %}
+
+    </section>
+    {% if cartno %}
+    <form action="{% url 'createorderurl' cartno %}" method="post">
+        {% csrf_token %}
+        <input type="submit" value="CheckOut">
+    </form>
+    {% endif %}
+{% endblock %}

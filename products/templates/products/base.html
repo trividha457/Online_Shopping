@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{% load static %}
+
+    <head>
+        
+        
+        <title>Online Shopping</title>
+        <link rel="stylesheet" href="{% static 'css/base_vs.css' %}">
+        {% block specific_css %}{% endblock %}
+    </head>
+    <body>
+        <header class="site-header">
+            <h1>Online Shopping</h1>
+            <a class="cart-link" href="{% url 'cartitemsurl' %}" aria-label="View shopping cart">
+                <span aria-hidden="true">&#128722;</span>
+                <span>Cart</span>
+            </a>
+        </header>
+        <main>
+            <div class="box">
+                <div class="home">
+                    <a href="{% url 'home' %}">Home</a>
+                </div>
+            </div>
+            
+            
+
+             
+            {% block main %}{% endblock %}
+        
+        </main>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+{% extends 'products/base.html' %}
+{% load static %}
+{% block specific_css %}
+<link rel="stylesheet" href="{% static 'css/home_v5.css' %}">
+
+{% endblock%}
+
+{% block main %}
+<div class="container">
+    {% for prd in products %}
+
+        <div class="items">
+            {% if prd.picture %}
+            <a href="{% url 'detailurl' prd.prdno %}">
+                <img src="{{ prd.picture.url }}" alt="{{ prd.prdname }}">
+            </a>
+            {% endif %}
+            <p><strong>Name:</strong> {{ prd.prdname }}</p>
+            <p><strong>Price:</strong> {{ prd.price }}</p>
+            <p><strong>Category:</strong> {{ prd.category.catname }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
