@@ -7,6 +7,7 @@ from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_400_BAD_REQUEST,
+    HTTP_404_NOT_FOUND,
 )
 
 
@@ -40,6 +41,29 @@ def products(request):
             return Response(status=HTTP_201_CREATED) 
         else:
             return Response(s_obj.errors,status=HTTP_400_BAD_REQUEST)
+
+@api_view(['GET','PUT','DELETE'])
+def modifyproducts(request,pno):
+    if request.method=="GET":
+        try:
+            product=get_object_or_404(products,pk=pno)
+        except Products.DoesNotExist:
+            return Response(status=HTTP_404_NOT_FOUND)
+        s_obj=prdSerializer(product)
+        return Response(s_obj.data,status=HTTP_200_OK)
+    if request.method=="PUT":
+        product=get_object_or_404_NOT_FOUND(products,pk=pno)
+        s_obj= prdSerializer(product,data=request.data,partial=True)
+        if s_obj.is_valid()==True:
+            s_obj.save()
+            return Response(status=HTTP_200_OK)
+        else:
+            return Response(s_obj.error,status=HTTP_400_BAD_REQUEST)
+
+    if request.method=='DELETE':
+        product=get_object_or_404_NOT_FOUND(products,pk=pno)
+        product.delete()
+        return Response(status=HTTP_200_OK)
 
 
 
