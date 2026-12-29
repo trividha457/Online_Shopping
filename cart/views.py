@@ -3,6 +3,12 @@ from django.views import View
 from . models import Cart,CartItems
 from products.models import Products
 from django.contrib.auth.models import User
+from rest_framework.views import APIView
+from .serializer import CartNormalSerialzer
+from rest_framework.response import Response
+from rest_framework.status import HTTP_200_OK,\ HTTP_201_CREATED
+HTTP_400_BAD_REQUEST
+
 
 # Create your views here.
 class CartView(View):
@@ -57,5 +63,22 @@ class ModifyCart(View):
       )
       cartitemobj.delete()
       return redirect('cartitemsurl')
+
+class CartApiView(APIView):
+   def get(self,request):
+      pass
+   def post(self,request):
+     s_obj= CartNormalSerializer(data=request.data)
+     if s_obj.is_valid()== True:
+        uesrobj= User.objects.get(id=1)
+        cart_qs=Cart.objects.filter(user=userobj)
+        if len(cart_qs==0):
+          cartobj= Cart.objects.create(user=userobj)
+        s_obj.validated_data['cartno']=cartobj.cartno if len(cart_qs)==0 else cart_qs[0].cartno
+        s_obj.save()
+
+
+     else:
+        return Response(s_obj.errors,status=HTTP_400_BAD_REQUEST)   
 
         
