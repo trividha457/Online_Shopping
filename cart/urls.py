@@ -8,4 +8,5 @@ urlpatterns = [
     path('cartitems/',views.CartView.as_view(),name='cartitemsurl'),
     path('delete/<int:pk>/',views.ModifyCart.as_view(),name="deleteurl"),
     path('cart/',views.CartApiView.as_view())
+    path('cart/<int:pk>/',views.CartModifyAPIView.as_view())
 ]
